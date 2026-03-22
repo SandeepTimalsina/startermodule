@@ -36,29 +36,29 @@ function createParticles() {
 
 // Countdown Timer - Target: December 25, 2025 at 6:00 PM
 
-function updateCountdown() {
-   const christmas = new Date('December 25, 2025 18:00:00').getTime();
-   const now = new Date().getTime();
-   const distance = christmas - now;
+// function updateCountdown() {
+//    const christmas = new Date('December 25, 2025 18:00:00').getTime();
+//    const now = new Date().getTime();
+//    const distance = christmas - now;
 
-   if (distance < 0) {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
-      return;
-   }
+//    if (distance < 0) {
+//       document.getElementById('days').textContent = '00';
+//       document.getElementById('hours').textContent = '00';
+//       document.getElementById('minutes').textContent = '00';
+//       document.getElementById('seconds').textContent = '00';
+//       return;
+//    }
 
-   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-   const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+//    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+//    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+//    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+//    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-   document.getElementById('days').textContent = days.toString().padStart(2, '0');
-   document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-   document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-   document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
-}
+//    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+//    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+//    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+//    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+// }
 
 // Header scroll effect
 function handleScroll() {
@@ -89,7 +89,7 @@ function scrollSpy() {
 
    navLinks.forEach(link => {
       link.classList.remove('nav-active');
-      if (link.getAttribute('href') === '#' + currentSection) {
+      if (link.getAttribute('data-scroll') === currentSection) {
          link.classList.add('nav-active');
       }
    });
@@ -107,31 +107,42 @@ function setupNavigation() {
    });
 
    links.forEach(link => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
+         const scrollTarget = link.getAttribute('data-scroll');
+         if (scrollTarget) {
+            e.preventDefault();
+            const targetElement = document.getElementById(scrollTarget);
+            if (targetElement) {
+               targetElement.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+               });
+            }
+         }
          toggle.classList.remove('active');
          nav.classList.remove('active');
       });
    });
 }
 
-// Newsletter form
-function setupNewsletter() {
-   const form = document.getElementById('newsletterForm');
-   form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = form.querySelector('input');
-      alert('Thank you for subscribing! You\'ll receive holiday updates at ' + input.value);
-      input.value = '';
-   });
-}
+// // Newsletter form
+// function setupNewsletter() {
+//    const form = document.getElementById('newsletterForm');
+//    form.addEventListener('submit', (e) => {
+//       e.preventDefault();
+//       const input = form.querySelector('input');
+//       alert('Thank you for subscribing! You\'ll receive holiday updates at ' + input.value);
+//       input.value = '';
+//    });
+// }
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
    createParticles();
-   updateCountdown();
-   setInterval(updateCountdown, 1000);
+//    updateCountdown();
+//    setInterval(updateCountdown, 1000);
    setupNavigation();
-   setupNewsletter();
+//    setupNewsletter();
    scrollSpy();
    window.addEventListener('scroll', () => {
       handleScroll();
